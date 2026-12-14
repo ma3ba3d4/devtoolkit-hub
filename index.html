@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AbiDev Toolkit Hub — Free Browser Tools &amp; Pro Developer Kits</title>
+  <meta name="description" content="Zero-subscription, 100% offline browser tools &amp; production SaaS/AI kits: PodBrief, InvoiceSnap, ShipFast SaaS Kit, MCP Server Pack, n8n Blueprints &amp; more." />
+  <style>
+    :root { --bg:#050811; --surface:#0d1424; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --cyan:#22d3ee; --violet:#818cf8; --green:#10b981; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Inter,system-ui,-apple-system,sans-serif; background:radial-gradient(circle at top right,#1e1b4b 0%,var(--bg) 50%); color:var(--text); line-height:1.6; }
+    .container { max-width:1140px; margin:0 auto; padding:28px 20px 80px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-bottom:24px; border-bottom:1px solid var(--border); }
+    .logo { font-weight:900; font-size:1.25rem; } .logo span { color:var(--cyan); }
+    .pill { display:inline-block; padding:6px 14px; border-radius:999px; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); color:var(--cyan); font-size:.82rem; font-weight:700; }
+    .hero { text-align:center; padding:54px 0 44px; }
+    .hero h1 { font-size:clamp(2.1rem,5vw,3.5rem); line-height:1.12; margin:16px 0; }
+    .hero h1 span { background:linear-gradient(90deg,var(--violet),var(--cyan)); -webkit-background-clip:text; color:transparent; }
+    .hero p { color:var(--muted); max-width:680px; margin:0 auto 26px; font-size:1.08rem; }
+    .btn { display:inline-block; padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; cursor:pointer; border:none; }
+    .btn-primary { background:linear-gradient(90deg,var(--violet),var(--cyan)); color:#030712; }
+    .btn-outline { border:1px solid var(--border); color:var(--text); background:transparent; }
+    .tool-box { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:26px; margin:24px 0 54px; }
+    .tool-box h2 { font-size:1.3rem; margin-bottom:8px; }
+    .tool-box p { color:var(--muted); font-size:.92rem; margin-bottom:14px; }
+    textarea { width:100%; min-height:110px; background:#020617; border:1px solid var(--border); border-radius:10px; color:#e2e8f0; padding:12px; font-family:Consolas,monospace; margin-bottom:10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; }
+    .card.featured { border-color:var(--cyan); box-shadow:0 0 36px rgba(34,211,238,.12); }
+    .tag { font-size:.75rem; font-weight:700; color:var(--cyan); text-transform:uppercase; letter-spacing:.8px; margin-bottom:6px; }
+    .card h3 { font-size:1.12rem; margin-bottom:8px; }
+    .card p { color:var(--muted); font-size:.9rem; margin-bottom:16px; }
+    .card-foot { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:14px; }
+    .price { font-size:1.25rem; font-weight:800; color:var(--green); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">⚡ AbiDev<span>Toolkit</span></div>
+      <div>
+        <a href="#free-tool" class="btn btn-outline" style="margin-right:8px;">Free CSV Cleaner</a>
+        <a href="https://4565607652966.gumroad.com/l/creator-dev-mega-bundle" target="_blank" class="btn btn-primary">Get Mega Bundle (€49)</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="pill">ZERO SUBSCRIPTIONS • 100% LOCAL-FIRST TOOLS</div>
+      <h1>Ship Faster Without <span>Monthly SaaS Bloat</span></h1>
+      <p>Instant offline utilities, production FastAPI/Stripe boilerplates, MCP security starters, and n8n automation blueprints — pay once, own forever.</p>
+      <a href="#catalog" class="btn btn-primary">Browse All 10 Live Tools</a>
+    </section>
+
+    <section id="free-tool" class="tool-box">
+      <h2>🧹 Free Instant CSV Cleaner &amp; Deduplicator (Runs 100% in Your Browser)</h2>
+      <p>Paste messy CSV rows below to trim extra spaces, lowercase emails, and drop duplicate rows instantly — zero data leaves your device.</p>
+      <textarea id="csvIn">Name,Email,Company
+  Alice  , ALICE@ACME.DE , Acme
+Alice,alice@acme.de,Acme
+Bob,bob@startup.io,Beta</textarea>
+      <button class="btn btn-primary" onclick="cleanNow()">Clean &amp; Deduplicate</button>
+      <span id="csvStats" style="margin-left:12px;color:var(--cyan);font-size:.9rem;font-weight:600;"></span>
+      <textarea id="csvOut" readonly style="margin-top:12px;" placeholder="Cleaned output..."></textarea>
+    </section>
+
+    <h2 id="catalog" style="margin-bottom:18px;font-size:1.5rem;">🔥 Production Kits &amp; Developer Tools</h2>
+    <section class="grid">
+      <article class="card featured">
+        <div>
+          <div class="tag">Best Value Bundle (Save 64%)</div>
+          <h3>Creator &amp; Dev Mega Bundle 2026</h3>
+          <p>All 6 core tools combined (PodBrief Studio, InvoiceSnap Pro, ReadmeCraft Pro, RegexLab Pro, ShipFast SaaS Kit, AI Operator Vault — worth €136 separately).</p>
+        </div>
+        <div class="card-foot"><span class="price">€49</span><a class="btn btn-primary" target="_blank" href="https://4565607652966.gumroad.com/l/creator-dev-mega-bundle">Get Bundle</a></div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tag">AI Agents &amp; Security</div>
+          <h3>Production MCP Server Starter Pack</h3>
+          <p>Read-only SQL guard, path-traversal-proof file reader &amp; verified MCP manifest for Claude, Cursor &amp; AI agents.</p>
+        </div>
+        <div class="card-foot"><span class="price">€49</span><a class="btn btn-outline" target="_blank" href="https://4565607652966.gumroad.com/l/mcp-server-starter-pack">View Kit</a></div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tag">Full-Stack Boilerplate</div>
+          <h3>ShipFast SaaS Kit (FastAPI + Stripe + JWT)</h3>
+          <p>PBKDF2 auth, HS256 JWT, HMAC-verified Stripe webhook, SQLite/Postgres layer, Docker &amp; unittest suite.</p>
+        </div>
+        <div class="card-foot"><span class="price">€49</span><a class="btn btn-outline" target="_blank" href="https://4565607652966.gumroad.com/l/shipfast-saas-kit">View Kit</a></div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tag">Automation Blueprints</div>
+          <h3>n8n AI Automation Blueprints</h3>
+          <p>5 production n8n workflow JSONs: Lead Enrichment, Gumroad License Delivery, Stripe Dunning, RSS-to-Social &amp; Support Triage.</p>
+        </div>
+        <div class="card-foot"><span class="price">€39</span><a class="btn btn-outline" target="_blank" href="https://4565607652966.gumroad.com/l/n8n-ai-blueprints">View Kit</a></div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tag">Offline Prompt Studio</div>
+          <h3>AI Operator Vault 2026</h3>
+          <p>Interactive offline prompt studio with live variable substitution for SaaS Engineering, B2B Outreach, SEO &amp; SQL.</p>
+        </div>
+        <div class="card-foot"><span class="price">€29</span><a class="btn btn-outline" target="_blank" href="https://4565607652966.gumroad.com/l/ai-operator-vault">View Kit</a></div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tag">UI &amp; Pricing Kit</div>
+          <h3>Aurora SaaS UI Kit</h3>
+          <p>Responsive dark-mode landing &amp; pricing UI with tested Monthly/Annual discount engine. Zero dependencies.</p>
+        </div>
+        <div class="card-foot"><span class="price">€24</span><a class="btn btn-outline" target="_blank" href="https://4565607652966.gumroad.com/l/aurora-saas-ui-kit">View Kit</a></div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tag">Chrome Extension</div>
+          <h3>PodBrief Studio</h3>
+          <p>Turn any podcast or video transcript into Markdown Show Notes &amp; YouTube Chapters (00:00) in 1 click.</p>
+        </div>
+        <div class="card-foot"><span class="price">€19</span><a class="btn btn-outline" target="_blank" href="https://4565607652966.gumroad.com/l/podbrief-studio">View Tool</a></div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tag">Chrome Extension</div>
+          <h3>InvoiceSnap Pro</h3>
+          <p>Instant global invoice &amp; PDF generator locally in your browser with automatic VAT &amp; multi-currency totals.</p>
+        </div>
+        <div class="card-foot"><span class="price">€15</span><a class="btn btn-outline" target="_blank" href="https://4565607652966.gumroad.com/l/invoicesnap-pro">View Tool</a></div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tag">Chrome Extension</div>
+          <h3>ReadmeCraft Pro</h3>
+          <p>Generate clean, badge-ready GitHub README.md documentation offline in seconds.</p>
+        </div>
+        <div class="card-foot"><span class="price">€12</span><a class="btn btn-outline" target="_blank" href="https://4565607652966.gumroad.com/l/readmecraft-pro">View Tool</a></div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tag">Chrome Extension</div>
+          <h3>RegexLab Pro</h3>
+          <p>Interactive Regex tester, live match highlighter &amp; instant JS/Python code exporter.</p>
+        </div>
+        <div class="card-foot"><span class="price">€12</span><a class="btn btn-outline" target="_blank" href="https://4565607652966.gumroad.com/l/regexlab-pro">View Tool</a></div>
+      </article>
+    </section>
+  </div>
+  <script>
+    function cleanNow() {
+      const lines = document.getElementById("csvIn").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return;
+      const head = lines[0];
+      const seen = new Set();
+      const kept = [];
+      let dup = 0;
+      for (const line of lines.slice(1)) {
+        const norm = line.split(",").map(c => {
+          let v = c.replace(/\s+/g, " ").trim();
+          return (v.includes("@") && !v.includes(" ")) ? v.toLowerCase() : v;
+        }).join(",");
+        if (seen.has(norm)) { dup++; continue; }
+        seen.add(norm);
+        kept.push(norm);
+      }
+      document.getElementById("csvOut").value = [head, ...kept].join("\n");
+      document.getElementById("csvStats").textContent = `Kept ${kept.length} clean rows • Removed ${dup} duplicates`;
+    }
+    cleanNow();
+  </script>
+</body>
+</html>
